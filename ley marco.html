@@ -1,0 +1,386 @@
+
+</html><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador SINEP | Planta No Permanente</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a73e8;       
+            --primary-hover: #1557b0;
+            --accent: #188038;        
+            --wa-color: #25D366;      
+            --wa-hover: #128C7E;
+            --background: linear-gradient(135deg, #003366 0%, #00509e 50%, #0073e6 100%);
+            --surface: #ffffff;
+            --border: #dadce0;
+            --text-main: #202124;
+            --text-muted: #5f6368;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 15px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.1);
+            --radius-lg: 16px;
+            --radius-md: 8px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 2rem 1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--surface);
+            max-width: 650px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            width: 120px;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin: 0;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        select, input {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: var(--surface);
+            transition: 0.2s ease;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        .ur-input {
+            background: #e8f0fe;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-calc:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(26,115,232,0.3);
+        }
+
+        .btn-wa {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--wa-color);
+            color: white;
+            text-decoration: none;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-wa:hover {
+            background: var(--wa-hover);
+            transform: translateY(-2px);
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: #f0f7ff;
+            border: 2px solid var(--primary);
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .monto-titulo {
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .monto-bruto {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .desglose {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            border-top: 1px solid #cce0ff;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body onload="cargarMemoria()">
+
+<div class="container">
+    <header class="app-header">
+        <img src="https://i.imgur.com/kHJCXjl.jpeg" class="logo-img" alt="Logo UPCN">
+        <h1>Simulador Salarial SINEP</h1>
+        <div class="subtitle">Modalidad No Permanente (Transitorios / Equiparados)</div>
+    </header>
+
+    <div class="card">
+        <label for="mesParitaria"><i class="fas fa-calendar-alt"></i> Mes de Paritaria 2026:</label>
+        <select id="mesParitaria" onchange="actualizarUR()">
+            <option value="940.81">Enero 2026 ($940,81)</option>
+            <option value="961.51">Febrero 2026 ($961,51)</option>
+            <option value="980.74">Marzo 2026 ($980,74)</option>
+            <option value="997.41">Abril 2026 ($997,41)</option>
+            <option value="1012.37" selected>Mayo 2026 - Grilla 1.5% ($1012,37)</option>
+            <option value="custom">Otro valor / Personalizado</option>
+        </select>
+
+        <label for="valorUR" style="margin-top: 5px;">Valor Unidad Retributiva (UR) $:</label>
+        <input type="number" id="valorUR" value="1012.37" step="0.01" class="ur-input" onchange="cambioManualUR()">
+    </div>
+
+    <div class="card">
+        <label><i class="fas fa-sitemap"></i> Nivel y Grado de Revista:</label>
+        <div class="grid-2">
+            <select id="nivel">
+                <option value="A">Nivel A</option>
+                <option value="B">Nivel B</option>
+                <option value="C" selected>Nivel C</option>
+                <option value="D">Nivel D</option>
+                <option value="E">Nivel E</option>
+            </select>
+            <input type="number" id="grado" value="0" min="0" max="17" placeholder="Grado (0-17)">
+        </div>
+
+        <label for="dedicacion" style="margin-top: 15px;"><i class="fas fa-briefcase"></i> Mayor Dedicación (Opcional Transitorios):</label>
+        <select id="dedicacion">
+            <option value="0">Ninguno (0%)</option>
+            <option value="0.075">Compensación Operativa (7.5%)</option>
+            <option value="0.10">Mayor Dedicación Terciaria (10%)</option>
+            <option value="0.20">Mayor Dedicación Universitaria (20%)</option>
+        </select>
+    </div>
+
+    <div class="card">
+        <label for="asistencia"><i class="fas fa-clock"></i> Premio Estímulo Asistencia (Presentismo):</label>
+        <select id="asistencia">
+            <option value="62909">Asistencia Perfecta ($62.909)</option>
+            <option value="44037">1 Inasistencia ($44.037)</option>
+            <option value="25163">2 Inasistencias ($25.163)</option>
+            <option value="0">3 o más Inasistencias ($0)</option>
+        </select>
+    </div>
+
+    <button class="btn-calc" onclick="calcular()">
+        <i class="fas fa-calculator"></i> Calcular Sueldo Bruto
+    </button>
+    
+    <a id="btnWS" class="btn-wa" href="#" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 1.2rem; margin-right: 5px;"></i> Enviar Consulta a la Delegación
+    </a>
+
+    <div id="resultado">
+        <div class="monto-titulo">Sueldo Bruto Estimado:</div>
+        <div class="monto-bruto" id="resBruto"></div>
+        <div class="desglose" id="resDesglose"></div>
+    </div>
+</div>
+
+<script>
+    // UR Base para Planta No Permanente (Sueldo + Dedicación Funcional)
+    const baseUR = { 'A': 1598, 'B': 1116, 'C': 765, 'D': 665, 'E': 537 };
+
+    // UR por Grados Planta No Permanente
+    const gradeUR = {
+        'A': [0, 121, 238, 340, 446, 560, 680, 806, 940, 1081, 1233, 1385, 1537, 1689, 1841, 1993],
+        'B': [0, 83, 171, 264, 340, 420, 504, 594, 688, 787, 893, 999, 1105, 1211, 1317, 1423, 1529],
+        'C': [0, 39, 87, 156, 191, 242, 297, 356, 417, 480, 549, 618, 687, 756, 825, 894, 963],
+        'D': [0, 26, 57, 91, 124, 164, 205, 249, 295, 342, 394, 446, 498, 550, 602, 654, 706, 758],
+        'E': [0, 16, 36, 62, 88, 117, 146, 181, 216, 255, 295, 335, 375, 415, 455]
+    };
+
+    function actualizarUR() {
+        const select = document.getElementById('mesParitaria');
+        if (select.value !== 'custom') {
+            document.getElementById('valorUR').value = select.value;
+            guardarMemoria();
+            if (document.getElementById('resultado').style.display === 'block') calcular();
+        }
+    }
+
+    function cambioManualUR() {
+        document.getElementById('mesParitaria').value = 'custom';
+        guardarMemoria();
+        if (document.getElementById('resultado').style.display === 'block') calcular();
+    }
+
+    function guardarMemoria() {
+        localStorage.setItem('valorUR_NoPermanente_2026', document.getElementById('valorUR').value);
+    }
+
+    function cargarMemoria() {
+        const urGuardada = localStorage.getItem('valorUR_NoPermanente_2026');
+        if (urGuardada) {
+            document.getElementById('valorUR').value = urGuardada;
+            const select = document.getElementById('mesParitaria');
+            let found = false;
+            for (let i = 0; i < select.options.length; i++) {
+                if (select.options[i].value === urGuardada) {
+                    select.selectedIndex = i;
+                    found = true;
+                    break;
+                }
+            }
+            if (!found) select.value = 'custom';
+        }
+    }
+
+    function calcular() {
+        const urValor = parseFloat(document.getElementById('valorUR').value) || 0;
+        const nivel = document.getElementById('nivel').value;
+        let grado = parseInt(document.getElementById('grado').value) || 0;
+        
+        const pctDedicacion = parseFloat(document.getElementById('dedicacion').value);
+        const asistencia = parseFloat(document.getElementById('asistencia').value);
+
+        // Validar límite del array de grados
+        const maxGrado = gradeUR[nivel].length - 1;
+        if (grado > maxGrado) grado = maxGrado; 
+
+        // Cálculos SINEP: Asignación Básica y Grado
+        const urBase = baseUR[nivel];
+        const urGrado = gradeUR[nivel][grado];
+        
+        const montoBase = urBase * urValor;
+        const montoGrado = urGrado * urValor;
+        
+        // El suplemento de transitorios se calcula exclusivamente sobre el MONTO BASE
+        const suplementoDedicacion = montoBase * pctDedicacion;
+
+        const brutoTotal = montoBase + montoGrado + suplementoDedicacion + asistencia;
+
+        // Formateador de moneda
+        const f = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
+
+        // Desglose dinámico
+        let htmlDesglose = `
+            <strong><i class="fas fa-list-ul"></i> Desglose del cálculo:</strong><br><br>
+            • Asignación Básica (${urBase} UR): <b style="float:right">${f.format(montoBase)}</b><br>
+            • Adicional Grado ${grado} (${urGrado} UR): <b style="float:right">${f.format(montoGrado)}</b><br>`;
+            
+        if(suplementoDedicacion > 0) htmlDesglose += `• Mayor Dedicación: <b style="float:right">${f.format(suplementoDedicacion)}</b><br>`;
+        
+        htmlDesglose += `• Premio Asistencia: <b style="float:right">${f.format(asistencia)}</b>`;
+
+        document.getElementById('resBruto').innerText = f.format(brutoTotal);
+        document.getElementById('resDesglose').innerHTML = htmlDesglose;
+
+        // Configuración de WhatsApp
+        const suplTexto = document.getElementById('dedicacion').options[document.getElementById('dedicacion').selectedIndex].text;
+        const mensaje = encodeURIComponent(
+            `¡Hola Delegación UPCN INDEC! 👋\n\nRealicé una simulación de mi sueldo SINEP (No Permanente/Equiparado) y tengo una consulta.\n\n📊 *Mis Datos:* \n- Nivel: ${nivel}\n- Grado: ${grado}\n- Adicional: ${suplTexto}\n\n💰 *Sueldo Bruto Estimado:* ${f.format(brutoTotal)}`
+        );
+        const btnWS = document.getElementById('btnWS');
+        btnWS.href = `https://wa.me/541138465040?text=${mensaje}`;
+        btnWS.style.display = 'block';
+        
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+</body>
+</html>

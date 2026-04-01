@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador SINEP | Planta Permanente</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary: #1a73e8;       
+            --primary-hover: #1557b0;
+            --accent: #188038;        
+            --wa-color: #25D366;      
+            --wa-hover: #128C7E;
+            --background: linear-gradient(135deg, #003366 0%, #00509e 50%, #0073e6 100%);
+            --surface: #ffffff;
+            --border: #dadce0;
+            --text-main: #202124;
+            --text-muted: #5f6368;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 15px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.1);
+            --radius-lg: 16px;
+            --radius-md: 8px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 2rem 1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            background: var(--surface);
+            max-width: 650px;
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-md);
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+
+        .logo-img {
+            width: 120px;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.4rem;
+            margin: 0;
+            color: var(--primary);
+            text-transform: uppercase;
+        }
+        
+        .subtitle {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            font-weight: 600;
+        }
+
+        .card {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        select, input[type="number"] {
+            width: 100%;
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: var(--surface);
+            transition: 0.2s ease;
+            margin-bottom: 15px;
+            outline: none;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+
+        .ur-input {
+            background: #e8f0fe;
+            border: 2px solid var(--primary);
+            font-weight: bold;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 15px;
+        }
+
+        .btn-calc {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            border: none;
+            background: var(--primary);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .btn-calc:hover {
+            background: var(--primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(26,115,232,0.3);
+        }
+
+        .btn-wa {
+            width: 100%;
+            padding: 16px;
+            border-radius: var(--radius-md);
+            background: var(--wa-color);
+            color: white;
+            text-decoration: none;
+            display: none;
+            text-align: center;
+            font-weight: 700;
+            font-size: 1rem;
+            margin-top: 15px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-wa:hover {
+            background: var(--wa-hover);
+            transform: translateY(-2px);
+        }
+
+        #resultado {
+            margin-top: 25px;
+            padding: 20px;
+            border-radius: var(--radius-md);
+            background: #f0f7ff;
+            border: 2px solid var(--primary);
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        .monto-titulo {
+            text-align: center;
+            font-weight: 800;
+            color: var(--primary);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .monto-bruto {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 2.2rem;
+            color: var(--text-main);
+            font-weight: 800;
+            text-align: center;
+            margin: 10px 0;
+        }
+
+        .desglose {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--text-muted);
+            border-top: 1px solid #cce0ff;
+            padding-top: 15px;
+            margin-top: 10px;
+        }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: center;
+            background: #fff;
+            padding: 10px 15px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-bottom: 10px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        
+        .checkbox-wrapper:hover {
+            border-color: var(--primary);
+            background: #f8fbff;
+        }
+
+        .checkbox-wrapper input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin: 0 15px 0 0;
+            cursor: pointer;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header class="app-header">
+        <img src="https://i.imgur.com/kHJCXjl.jpeg" class="logo-img" alt="Logo UPCN">
+        <h1>Simulador Salarial SINEP</h1>
+        <div class="subtitle">Modalidad: Planta Permanente</div>
+    </header>
+
+    <div class="card">
+        <label for="mesParitaria"><i class="fas fa-calendar-alt"></i> Mes de Paritaria 2026:</label>
+        <select id="mesParitaria">
+            <option value="enero" data-ur="940.81" data-sumafija="0">Enero 2026 ($940,81)</option>
+            <option value="febrero" data-ur="961.51" data-sumafija="0">Febrero 2026 ($961,51)</option>
+            <option value="marzo" data-ur="980.74" data-sumafija="0">Marzo 2026 ($980,74)</option>
+            <option value="abril" data-ur="997.41" data-sumafija="0">Abril 2026 ($997,41)</option>
+            <option value="mayo" data-ur="1012.37" data-sumafija="40000" selected>Mayo 2026 - Grilla 1.5% ($1012,37)</option>
+            <option value="custom" data-ur="" data-sumafija="0">Otro valor / Personalizado</option>
+        </select>
+
+        <label for="valorUR" style="margin-top: 5px;">Valor Unidad Retributiva (UR) $:</label>
+        <input type="number" id="valorUR" value="1012.37" step="0.01" class="ur-input">
+    </div>
+
+    <div class="card">
+        <label><i class="fas fa-sitemap"></i> Nivel y Grado de Revista:</label>
+        <div class="grid-2">
+            <select id="nivel">
+                <option value="A">Nivel A</option>
+                <option value="B">Nivel B</option>
+                <option value="C" selected>Nivel C</option>
+                <option value="D">Nivel D</option>
+                <option value="E">Nivel E</option>
+                <option value="F">Nivel F</option>
+            </select>
+            <input type="number" id="grado" value="0" min="0" placeholder="Grado">
+        </div>
+    </div>
+
+    <div class="card">
+        <label><i class="fas fa-medal"></i> Suplementos y Adicionales:</label>
+        
+        <label style="margin-top: 15px;">Tramo:</label>
+        <select id="tramo">
+            <option value="0">Sin Tramo</option>
+            <option value="0.15">Tramo Básico / Intermedio (15%)</option>
+            <option value="0.30">Tramo Avanzado (30%)</option>
+        </select>
+
+        <label style="margin-top: 10px;">Función Específica:</label>
+        <select id="funcion_especifica">
+            <option value="0">Sin Función Específica</option>
+            <option value="0.35">Función Específica (35%)</option>
+            <option value="0.50">Función Específica (50%)</option>
+        </select>
+
+        <div style="margin-top: 20px;">
+            <label class="checkbox-wrapper">
+                <input type="checkbox" id="agrupamiento">
+                <span>Agrupamiento Profesional (40%)</span>
+            </label>
+            <label class="checkbox-wrapper">
+                <input type="checkbox" id="capacitacion">
+                <span>Capacitación Terciaria (25%)</span>
+            </label>
+        </div>
+    </div>
+
+    <div class="card">
+        <label for="asistencia"><i class="fas fa-clock"></i> Premio Estímulo Asistencia (Presentismo):</label>
+        <select id="asistencia">
+            <option value="perfecta">Asistencia Perfecta (100%)</option>
+            <option value="una">1 Inasistencia Justificada (70%)</option>
+            <option value="dos">2 Inasistencias Justificadas (40%)</option>
+            <option value="ninguna">3 o más Inasistencias (0%)</option>
+        </select>
+    </div>
+
+    <button class="btn-calc" type="button" id="btnCalcular">
+        <i class="fas fa-calculator"></i> Calcular Sueldo Bruto
+    </button>
+    
+    <a id="btnWS" class="btn-wa" href="#" target="_blank">
+        <i class="fab fa-whatsapp" style="font-size: 1.2rem; margin-right: 5px;"></i> Enviar Consulta a la Delegación
+    </a>
+
+    <div id="resultado">
+        <div class="monto-titulo">Sueldo Bruto Estimado:</div>
+        <div class="monto-bruto" id="resBruto"></div>
+        <div class="desglose" id="resDesglose"></div>
+    </div>
+</div>
+
+<script>
+    /** * CONFIGURACIÓN CENTRALIZADA SINEP
+     * Todas las variables duras del convenio se editan aquí.
+     */
+    const SINEP_DATA = {
+        baseUR: { 'A': 1598, 'B': 1116, 'C': 765, 'D': 665, 'E': 537, 'F': 507 },
+        // ERROR CORREGIDO: Se restauraron las extensiones máximas de grados (A hasta 15, B y C hasta 16, D hasta 17).
+        gradeUR: {
+            'A': [0, 121, 238, 340, 446, 560, 680, 806, 940, 1081, 1233, 1385, 1537, 1689, 1841, 1993],
+            'B': [0, 83, 171, 264, 340, 420, 504, 594, 688, 787, 893, 999, 1105, 1211, 1317, 1423, 1529],
+            'C': [0, 39, 87, 156, 191, 242, 297, 356, 417, 480, 549, 618, 687, 756, 825, 894, 963],
+            'D': [0, 26, 57, 91, 124, 164, 205, 249, 295, 342, 394, 446, 498, 550, 602, 654, 706, 758],
+            'E': [0, 16, 36, 62, 88, 117, 146, 181, 216, 255, 295, 335, 375, 415, 455],
+            'F': [0, 12, 25, 43, 62, 82, 103, 124, 150, 177, 205]
+        },
+        presentismo: {
+            'enero': { perfecta: 58430, una: 40901, dos: 23372 },
+            'febrero': { perfecta: 59715, una: 41801, dos: 23886 },
+            'marzo': { perfecta: 60909, una: 42636, dos: 24364 },
+            'abril': { perfecta: 61944, una: 43361, dos: 24778 },
+            'mayo': { perfecta: 62873, una: 44011, dos: 25149 }
+        }
+    };
+
+    const formateadorMoneda = new Intl.NumberFormat('es-AR', { style: 'currency', currency: 'ARS' });
+
+    /**
+     * INICIALIZACIÓN DE EVENTOS
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+        cargarMemoria();
+        actualizarLimitesGrado(); 
+        
+        // Listeners
+        document.getElementById('mesParitaria').addEventListener('change', actualizarUR);
+        document.getElementById('valorUR').addEventListener('input', cambioManualUR);
+        document.getElementById('nivel').addEventListener('change', actualizarLimitesGrado);
+        document.getElementById('btnCalcular').addEventListener('click', calcular);
+    });
+
+    /**
+     * LÓGICA DE ALMACENAMIENTO
+     */
+    function guardarMemoria(mesSeleccionado) {
+        try {
+            localStorage.setItem('mesSeleccionado_Permanente_2026', mesSeleccionado);
+            localStorage.setItem('valorUR_Permanente_2026', document.getElementById('valorUR').value);
+        } catch (e) {
+            console.warn('LocalStorage bloqueado.');
+        }
+    }
+
+    function cargarMemoria() {
+        try {
+            const mesGuardado = localStorage.getItem('mesSeleccionado_Permanente_2026');
+            const urGuardada = localStorage.getItem('valorUR_Permanente_2026');
+            
+            if (mesGuardado && document.querySelector(`#mesParitaria option[value="${mesGuardado}"]`)) {
+                document.getElementById('mesParitaria').value = mesGuardado;
+            }
+            if (urGuardada) {
+                document.getElementById('valorUR').value = urGuardada;
+            }
+        } catch (e) {}
+    }
+
+    /**
+     * MANEJO DE LA INTERFAZ
+     */
+    function actualizarLimitesGrado() {
+        const nivel = document.getElementById('nivel').value;
+        const maxGrado = SINEP_DATA.gradeUR[nivel].length - 1;
+        const inputGrado = document.getElementById('grado');
+        
+        inputGrado.max = maxGrado;
+        inputGrado.placeholder = `Grado (0-${maxGrado})`;
+        
+        let gradoActual = parseInt(inputGrado.value);
+        if (!isNaN(gradoActual) && gradoActual > maxGrado) {
+            inputGrado.value = maxGrado;
+        }
+
+        if (document.getElementById('resultado').style.display === 'block') calcular();
+    }
+
+    function actualizarUR() {
+        const select = document.getElementById('mesParitaria');
+        if (select.value !== 'custom') {
+            const urAsignada = select.options[select.selectedIndex].dataset.ur;
+            document.getElementById('valorUR').value = urAsignada;
+            guardarMemoria(select.value);
+            
+            if (document.getElementById('resultado').style.display === 'block') calcular();
+        }
+    }
+
+    function cambioManualUR() {
+        document.getElementById('mesParitaria').value = 'custom';
+        guardarMemoria('custom');
+        if (document.getElementById('resultado').style.display === 'block') calcular();
+    }
+
+    /**
+     * MOTOR DE CÁLCULO SINEP
+     */
+    function calcular() {
+        // ERROR CORREGIDO: Blindaje contra input vacío que daba NaN. Se fuerza a 0.
+        const urValor = parseFloat(document.getElementById('valorUR').value) || 0;
+        const nivel = document.getElementById('nivel').value;
+        const inputGrado = document.getElementById('grado');
+        let grado = parseInt(inputGrado.value) || 0;
+        
+        const selectMes = document.getElementById('mesParitaria');
+        const mesValue = selectMes.value;
+        
+        let sumaFija = 0;
+        if (mesValue !== 'custom' && selectMes.selectedIndex >= 0) {
+            sumaFija = parseFloat(selectMes.options[selectMes.selectedIndex].dataset.sumafija) || 0;
+        }
+
+        // ERROR CORREGIDO: Cálculo dinámico de presentismo si se usa una UR Personalizada
+        const asistenciaStatus = document.getElementById('asistencia').value;
+        let montoPresentismo = 0;
+        
+        if (asistenciaStatus !== 'ninguna') {
+            if (mesValue !== 'custom' && SINEP_DATA.presentismo[mesValue]) {
+                montoPresentismo = SINEP_DATA.presentismo[mesValue][asistenciaStatus];
+            } else {
+                // Cálculo SINEP proporcional (aprox 62.106 UR para Asistencia Perfecta)
+                const coeficientesPresentismo = { perfecta: 62.106, una: 43.474, dos: 24.842 };
+                montoPresentismo = urValor * coeficientesPresentismo[asistenciaStatus];
+            }
+        }
+
+        const pctTramo = parseFloat(document.getElementById('tramo').value);
+        const pctFE = parseFloat(document.getElementById('funcion_especifica').value);
+        const tieneAgrupamiento = document.getElementById('agrupamiento').checked;
+        const tieneCapacitacion = document.getElementById('capacitacion').checked;
+
+        const maxGrado = SINEP_DATA.gradeUR[nivel].length - 1;
+        if (grado > maxGrado) {
+            grado = maxGrado;
+            inputGrado.value = grado; 
+        } else if (grado < 0) {
+            grado = 0;
+            inputGrado.value = 0;
+        }
+
+        // Matemáticas Básicas
+        const urBase = SINEP_DATA.baseUR[nivel];
+        const urGrado = SINEP_DATA.gradeUR[nivel][grado];
+        
+        const montoAsignacionBasica = urBase * urValor;
+        const montoGrado = urGrado * urValor;
+        const totalSinTramo = montoAsignacionBasica + montoGrado + sumaFija;
+
+        // Matemáticas Suplementos
+        const montoTramo = montoAsignacionBasica * pctTramo;
+        const montoFE = montoAsignacionBasica * pctFE;
+        const montoAgrupamiento = tieneAgrupamiento ? (montoAsignacionBasica * 0.40) : 0;
+        const montoCapacitacion = tieneCapacitacion ? (montoAsignacionBasica * 0.25) : 0;
+
+        const brutoTotal = totalSinTramo + montoTramo + montoFE + montoAgrupamiento + montoCapacitacion + montoPresentismo;
+
+        // Renderizado
+        let htmlDesglose = `
+            <strong><i class="fas fa-list-ul"></i> Desglose de la liquidación:</strong><br><br>
+            • Asig. Básica (${urBase} UR): <b style="float:right">${formateadorMoneda.format(montoAsignacionBasica)}</b><br>
+            • Adicional Grado ${grado} (${urGrado} UR): <b style="float:right">${formateadorMoneda.format(montoGrado)}</b><br>`;
+            
+        if(sumaFija > 0) htmlDesglose += `• Suma Fija Remunerativa: <b style="float:right">${formateadorMoneda.format(sumaFija)}</b><br>`;
+        
+        htmlDesglose += `<div style="border-top: 1px dashed #a0c4ff; margin: 8px 0; padding-top: 5px;">
+            <i>Subtotal Sin Tramo: <b style="float:right">${formateadorMoneda.format(totalSinTramo)}</b></i>
+        </div>`;
+
+        if(montoTramo > 0) htmlDesglose += `• Tramo (${pctTramo*100}%): <b style="float:right">${formateadorMoneda.format(montoTramo)}</b><br>`;
+        if(montoFE > 0) htmlDesglose += `• Función Específica (${pctFE*100}%): <b style="float:right">${formateadorMoneda.format(montoFE)}</b><br>`;
+        if(montoAgrupamiento > 0) htmlDesglose += `• Agrupamiento Prof. (40%): <b style="float:right">${formateadorMoneda.format(montoAgrupamiento)}</b><br>`;
+        if(montoCapacitacion > 0) htmlDesglose += `• Capac. Terciaria (25%): <b style="float:right">${formateadorMoneda.format(montoCapacitacion)}</b><br>`;
+        
+        if(montoPresentismo > 0) htmlDesglose += `<div style="border-top: 1px dashed #a0c4ff; margin: 8px 0; padding-top: 5px;">
+            • Premio Asistencia: <b style="float:right; color: var(--accent);">${formateadorMoneda.format(montoPresentismo)}</b>
+        </div>`;
+
+        document.getElementById('resBruto').innerText = formateadorMoneda.format(brutoTotal);
+        document.getElementById('resDesglose').innerHTML = htmlDesglose;
+
+        // WhatsApp
+        let suplementosActivos = [];
+        if(pctTramo > 0) suplementosActivos.push(`Tramo ${pctTramo*100}%`);
+        if(pctFE > 0) suplementosActivos.push(`FE ${pctFE*100}%`);
+        if(tieneAgrupamiento) suplementosActivos.push("Agrup. Prof.");
+        if(tieneCapacitacion) suplementosActivos.push("Terciario");
+        if(montoPresentismo > 0) suplementosActivos.push("Presentismo");
+        let txtSuplementos = suplementosActivos.length > 0 ? suplementosActivos.join(", ") : "Ninguno";
+
+        const mensaje = encodeURIComponent(
+            `¡Hola Delegación UPCN INDEC! 👋\n\nRealicé una simulación de mi sueldo SINEP (Planta Permanente) y tengo una consulta.\n\n📊 *Mis Datos:* \n- Nivel: ${nivel}\n- Grado: ${grado}\n- Suplementos: ${txtSuplementos}\n\n💰 *Sueldo Bruto Estimado:* ${formateadorMoneda.format(brutoTotal)}`
+        );
+        
+        const btnWS = document.getElementById('btnWS');
+        btnWS.href = `https://wa.me/541138465040?text=${mensaje}`;
+        btnWS.style.display = 'block';
+        
+        document.getElementById('resultado').style.display = 'block';
+    }
+</script>
+</body>
+</html>

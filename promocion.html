@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SINEP Audit Pro | Secretaría de Carreras UPCN</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* =========================================
+           Tema y Variables (Estilo Institucional)
+           ========================================= */
+        :root {
+            --primary: #1a73e8;       
+            --primary-hover: #1557b0;
+            --accent: #188038;        
+            --wa-color: #25D366;      
+            --wa-hover: #128C7E;
+            --background: linear-gradient(135deg, #003366 0%, #00509e 50%, #0073e6 100%);
+            --surface: #ffffff;
+            --border: #dadce0;
+            --text-main: #202124;
+            --text-muted: #5f6368;
+            --danger: #d93025;
+            --warning: #f29900;
+            --success-bg: #e6f4ea;
+            --danger-bg: #fce8e6;
+            --shadow-sm: 0 4px 6px rgba(0,0,0,0.1), 0 1px 3px rgba(0,0,0,0.08);
+            --shadow-md: 0 10px 15px rgba(0,0,0,0.2), 0 4px 6px rgba(0,0,0,0.1);
+            --radius-lg: 16px;
+            --radius-md: 8px;
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--background);
+            background-attachment: fixed;
+            margin: 0;
+            padding: 2.5rem 1rem;
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+        }
+
+        .master-wrapper {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 350px;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        @media (max-width: 992px) {
+            .master-wrapper { grid-template-columns: 1fr; }
+        }
+
+        .card {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: none;
+            box-shadow: var(--shadow-sm);
+            padding: 2.5rem;
+            transition: box-shadow 0.3s ease, transform 0.3s ease;
+        }
+        
+        .card:hover { 
+            box-shadow: var(--shadow-md); 
+            transform: translateY(-2px);
+        }
+
+        .app-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .logo-img {
+            width: 120px;
+            border-radius: var(--radius-md);
+            margin-bottom: 1rem;
+            border: 1px solid var(--border);
+        }
+
+        h1 {
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin: 0;
+            color: var(--primary);
+            letter-spacing: -0.5px;
+        }
+
+        .form-section { margin-bottom: 2rem; }
+        
+        .section-title {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        
+        .section-title::after {
+            content: "";
+            height: 1px;
+            flex: 1;
+            background: var(--border);
+        }
+
+        .grid-inputs {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .field {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+        
+        select, input[type="number"] {
+            padding: 12px 16px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            font-size: 0.95rem;
+            font-family: inherit;
+            color: var(--text-main);
+            background-color: var(--surface);
+            transition: all 0.2s ease;
+            outline: none;
+            width: 100%;
+        }
+
+        select:focus, input[type="number"]:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.2);
+        }
+        
+        select:disabled {
+            background-color: #f1f3f4;
+            color: var(--text-muted);
+            cursor: not-allowed;
+            border-color: #e8eaed;
+            opacity: 0.9;
+        }
+
+        .eval-in { font-weight: 500; }
+
+        .checkbox-wrapper {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            cursor: pointer;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            transition: 0.2s;
+            background: #fdfdfd;
+        }
+        
+        .checkbox-wrapper:hover { background: #f0f6ff; border-color: #aecbfa; }
+        
+        input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            accent-color: var(--primary);
+            cursor: pointer;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .checkbox-text-container { display: flex; flex-direction: column; gap: 4px; }
+        .checkbox-text { font-size: 0.9rem; font-weight: 600; color: var(--text-main); }
+        .checkbox-helper { font-size: 0.75rem; color: #b3261e; font-weight: 500; line-height: 1.4; }
+
+        .btn-group { display: flex; gap: 1rem; margin-top: 2rem; }
+        
+        .btn {
+            flex: 1;
+            padding: 14px 24px;
+            border-radius: var(--radius-md);
+            border: none;
+            font-weight: 600;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-family: inherit;
+            text-decoration: none;
+        }
+
+        .btn-main { background: var(--primary); color: white; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-main:hover { background: var(--primary-hover); box-shadow: 0 4px 8px rgba(26,115,232,0.4); transform: translateY(-2px); }
+
+        .btn-wa { background: var(--wa-color); color: white; display: none; box-shadow: 0 2px 4px rgba(0,0,0,0.2); }
+        .btn-wa:hover { background: var(--wa-hover); box-shadow: 0 4px 8px rgba(37,211,102,0.4); transform: translateY(-2px); color: white; }
+
+        #report { margin-top: 2.5rem; display: none; animation: slideDown 0.4s ease-out; }
+        
+        .status-banner {
+            padding: 20px 24px;
+            border-radius: var(--radius-md);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            font-weight: 600;
+            font-size: 1.1rem;
+        }
+        
+        .success { background: var(--success-bg); color: var(--accent); border: 1px solid #cce8d6; }
+        .error { background: var(--danger-bg); color: var(--danger); border: 1px solid #f8d8d6; }
+
+        .metric-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+        .metric-card { background: #f8f9fa; padding: 16px; border-radius: var(--radius-md); border: 1px solid var(--border); }
+        
+        .m-label { font-size: 0.75rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; display: block; margin-bottom: 6px; }
+        .m-value { font-family: 'JetBrains Mono', monospace; font-size: 1.15rem; font-weight: 700; color: var(--text-main); }
+
+        .info-panel {
+            background: var(--surface);
+            border-radius: var(--radius-lg);
+            border: none;
+            padding: 2.5rem;
+            position: sticky;
+            top: 2rem;
+            box-shadow: var(--shadow-sm);
+        }
+        
+        .info-panel h3 { margin-top: 0; font-size: 1.2rem; color: var(--text-main); display: flex; align-items: center; gap: 10px; }
+        .info-panel p { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+        
+        .info-list { padding-left: 20px; font-size: 0.85rem; color: var(--text-muted); margin-bottom: 25px; }
+        .info-list li { margin-bottom: 12px; }
+
+        .alert-box {
+            background: #e8f0fe;
+            padding: 18px;
+            border-radius: var(--radius-md);
+            font-size: 0.85rem;
+            color: var(--primary-hover);
+            line-height: 1.5;
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        @keyframes slideDown { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    </style>
+</head>
+<body>
+
+<div class="master-wrapper">
+    <main class="card">
+        <header class="app-header">
+            <img src="https://i.imgur.com/kHJCXjl.jpeg" class="logo-img" alt="Logo UPCN">
+            <h1>Auditoría de Promoción SINEP</h1>
+        </header>
+
+        <div class="form-section">
+            <span class="section-title"><i class="fas fa-sitemap" style="color: var(--primary)"></i> 1. Situación de Revista Actual</span>
+            <div class="grid-inputs" style="grid-template-columns: repeat(2, 1fr);">
+                <div class="field">
+                    <label for="nivel">Nivel Actual</label>
+                    <select id="nivel">
+                        <option value="A">Nivel A</option>
+                        <option value="B">Nivel B</option>
+                        <option value="C" selected>Nivel C</option>
+                        <option value="D">Nivel D</option>
+                        <option value="E">Nivel E</option>
+                        <option value="F">Nivel F</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="grado">Grado Actual</label>
+                    <select id="grado">
+                        <option value="0">Grado 0</option>
+                        <option value="1">Grado 1</option>
+                        <option value="2">Grado 2</option>
+                        <option value="3">Grado 3</option>
+                        <option value="4">Grado 4</option>
+                        <option value="5">Grado 5</option>
+                        <option value="6">Grado 6</option>
+                        <option value="7">Grado 7</option>
+                        <option value="8">Grado 8</option>
+                        <option value="9">Grado 9</option>
+                        <option value="10">Grado 10</option>
+                        <option value="11">Grado 11</option>
+                        <option value="12">Grado 12</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="agrupamiento">Agrupamiento</label>
+                    <select id="agrupamiento">
+                        <option value="General" selected>General</option>
+                        <option value="Profesional">Profesional</option>
+                        <option value="Científico Técnico">Científico Técnico</option>
+                        <option value="Especializado">Especializado</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label for="tramoActual">Tramo Actual</label>
+                    <select id="tramoActual">
+                        <option value="General" selected>General</option>
+                        <option value="Intermedio">Intermedio</option>
+                        <option value="Avanzado">Avanzado</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <span class="section-title"><i class="fas fa-chart-line" style="color: var(--primary)"></i> 2. Evaluaciones de Desempeño (Últimos periodos)</span>
+            <div class="grid-inputs" style="grid-template-columns: repeat(3, 1fr);">
+                <div class="field">
+                    <label>Evaluación 1 (Última)</label>
+                    <select class="eval-in" onchange="verificarDestacados()">
+                        <option value="D">Destacado</option>
+                        <option value="B" selected>Bueno</option>
+                        <option value="R">Regular / Sin Evaluar (No se computa)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Evaluación 2</label>
+                    <select class="eval-in" onchange="verificarDestacados()">
+                        <option value="D">Destacado</option>
+                        <option value="B" selected>Bueno</option>
+                        <option value="R">Regular / Sin Evaluar (No se computa)</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Evaluación 3</label>
+                    <select class="eval-in" onchange="verificarDestacados()">
+                        <option value="D">Destacado</option>
+                        <option value="B" selected>Bueno</option>
+                        <option value="R">Regular / Sin Evaluar (No se computa)</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <span class="section-title"><i class="fas fa-graduation-cap" style="color: var(--primary)"></i> 3. Capacitación </span>
+            <div class="grid-inputs">
+                <div class="field">
+                    <label for="creditos">Créditos INAP Acumulados</label>
+                    <input type="number" id="creditos" value="0" min="0" placeholder="Ej. 120">
+                </div>
+            </div>
+            
+            <div style="margin-top: 1.5rem; display: grid; gap: 12px;">
+                
+                <label class="checkbox-wrapper">
+                    <input type="checkbox" id="titulo"> 
+                    <div class="checkbox-text-container">
+                        <span class="checkbox-text">Obtuve un nuevo Título de Grado o Posgrado (+360hs) y solicito usar la exención de créditos.</span>
+                        <span class="checkbox-helper"><i class="fas fa-info-circle"></i> Válido por <b>única vez</b> por cada título nuevo obtenido. Te exime del 100% de los créditos requeridos para este grado y te otorga el 50% de los créditos para tu próxima promoción.</span>
+                    </div>
+                </label>
+
+                <label class="checkbox-wrapper" style="align-items: center;">
+                    <input type="checkbox" id="merito"> 
+                    <span class="checkbox-text" style="font-weight: 500;">Aprobé la Actividad de Valoración de Mérito (Requisito exclusivo para pases a Grado 4 u 8)</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="btn-group">
+            <button class="btn btn-main" onclick="AuditEngine.process()">
+                <i class="fas fa-microchip"></i> Ejecutar Auditoría
+            </button>
+            <a id="waBtn" class="btn btn-wa" href="#" target="_blank">
+                <i class="fab fa-whatsapp" style="font-size: 1.2rem;"></i> Enviar a la Delegación
+            </a>
+        </div>
+
+        <section id="report">
+            <div id="statusHero" class="status-banner"></div>
+            <div class="metric-grid" id="metrics"></div>
+        </section>
+    </main>
+
+    <aside class="info-panel">
+        <h3><i class="fas fa-info-circle" style="color: var(--primary);"></i> Auditoría SINEP</h3>
+        <p>
+            Herramienta diseñada para el control y asesoramiento de la carrera administrativa (Dec. 2098/08 y ONEP 2023).
+        </p>
+        
+        <ul class="info-list">
+            <li><b>Vía Acelerada:</b> Al obtener 2 evaluaciones "Destacado", el sistema anula la tercera exigencia y la cantidad de créditos requeridos se reduce (a 80 o 40).</li>
+            <li><b>Vía Ordinaria:</b> Exige sumar 3 calificaciones "Bueno". Los años con desempeño "Regular" o "Sin Evaluar" no se computan y obligan a utilizar periodos anteriores.</li>
+            <li><b>Tramos Automáticos:</b> El algoritmo detecta de forma automática si la promoción a auditar implica un salto al Tramo Intermedio (Grado 4) o Avanzado (Grado 8).</li>
+        </ul>
+
+        <div class="alert-box">
+            <i class="fas fa-lightbulb" style="font-size: 1.2rem; margin-top: 2px;"></i> 
+            <div>
+                <b>Importante:</b> La promoción efectiva se realiza siempre al primer día del mes siguiente de haber cumplido la totalidad de los requisitos de capacitación y evaluación.
+            </div>
+        </div>
+    </aside>
+</div>
+
+<script>
+// ==========================================
+// LÓGICA: Anulación Inteligente de 3ra evaluación
+// ==========================================
+function verificarDestacados() {
+    const selects = Array.from(document.querySelectorAll('.eval-in'));
+    
+    // Contamos Destacados reales seleccionados
+    let cantDestacados = selects.filter(s => s.value === 'D').length;
+
+    if (cantDestacados >= 2) {
+        // Encontramos el que no es 'D' y lo anulamos visual y funcionalmente
+        selects.forEach(s => {
+            if (s.value !== 'D' && !s.disabled) {
+                s.disabled = true;
+                s.dataset.prevValue = s.value;
+                if (!s.querySelector('option[value="NR"]')) {
+                    const opt = document.createElement('option');
+                    opt.value = 'NR';
+                    opt.textContent = 'No Requerido (Vía Acelerada)';
+                    s.appendChild(opt);
+                }
+                s.value = 'NR';
+            }
+        });
+    } else {
+        // Si hay menos de 2 destacados, restauramos la opción bloqueada
+        selects.forEach(s => {
+            if (s.disabled) {
+                s.disabled = false;
+                const optNR = s.querySelector('option[value="NR"]');
+                if (optNR) optNR.remove();
+                s.value = s.dataset.prevValue || 'B';
+            }
+        });
+    }
+}
+
+// ==========================================
+// MOTOR DE AUDITORÍA SINEP
+// ==========================================
+const AuditEngine = {
+    results: null,
+
+    process() {
+        const evals = Array.from(document.querySelectorAll('.eval-in')).map(s => s.value);
+        const data = {
+            nivel: document.getElementById('nivel').value,
+            gradoActual: parseInt(document.getElementById('grado').value) || 0,
+            agrupamiento: document.getElementById('agrupamiento').value,
+            tramoActual: document.getElementById('tramoActual').value,
+            creditos: parseInt(document.getElementById('creditos').value) || 0,
+            titulo: document.getElementById('titulo').checked,
+            merito: document.getElementById('merito').checked
+        };
+
+        const nextGrado = data.gradoActual + 1;
+
+        // Determinación del Tramo Objetivo según SINEP
+        let tramoObjetivo = 'G'; 
+        let tramoNombre = 'General';
+        if (nextGrado >= 4 && nextGrado <= 7) { tramoObjetivo = 'I'; tramoNombre = 'Intermedio'; }
+        if (nextGrado >= 8) { tramoObjetivo = 'A'; tramoNombre = 'Avanzado'; }
+
+        // Conteo de Calificaciones
+        const nD = evals.filter(e => e === 'D').length;
+        const nB = evals.filter(e => e === 'B').length;
+        
+        // Sumatoria estricta de evaluaciones computables (positivas)
+        const cantPositivas = nD + nB;
+
+        let isEvalApto = false;
+        let via = "Falta de Desempeño";
+        let reqCrd = (['A','B','C','D'].includes(data.nivel)) ? 120 : 60;
+
+        // 1. Lógica de Evaluaciones (Corregida)
+        if (nD >= 2) { 
+            // Vía Acelerada: 2 Destacados aprueban directo
+            isEvalApto = true; 
+            via = "Acelerada (Art. 89)"; 
+            reqCrd = (['A','B','C','D'].includes(data.nivel)) ? 80 : 40; 
+        } else if (cantPositivas >= 3) {
+            // Vía Ordinaria: Requiere sumar 3 computables (Buenos o combinados)
+            isEvalApto = true; 
+            via = "Ordinaria (Art. 88)";
+        } else {
+            // Si hay un "Regular/Sin Evaluar", esa casilla no suma, por lo que cantPositivas será menor a 3.
+            isEvalApto = false;
+            via = "Faltan Evaluaciones Positivas";
+        }
+
+        // 2. Exención por Título
+        if (data.titulo) reqCrd = 0; 
+
+        // 3. Validación de Ingreso a Tramo
+        let isTramoApto = true;
+        let tramoStatusText = 'N/A';
+
+        if (nextGrado === 4 || nextGrado === 8) {
+            isTramoApto = data.merito;
+            tramoStatusText = isTramoApto ? 'CUMPLIDO' : 'FALTA MÉRITO';
+        } else {
+            tramoStatusText = `TRAMO ${tramoNombre.toUpperCase()}`;
+        }
+
+        const isCreditosApto = (data.creditos >= reqCrd);
+        const finalStatus = isEvalApto && isCreditosApto && isTramoApto;
+
+        this.results = { 
+            finalStatus, 
+            via, 
+            reqCrd, 
+            nextGrado,
+            tramoNombre,
+            data,
+            detalles: { isEvalApto, isCreditosApto, isTramoApto, tramoStatusText }
+        };
+        
+        this.render();
+    },
+
+    render() {
+        document.getElementById('report').style.display = 'block';
+        
+        const waBtn = document.getElementById('waBtn');
+        waBtn.style.display = 'flex';
+        
+        const diagnostico = this.results.finalStatus ? "APTO PARA PROMOCIÓN" : "REQUISITOS PENDIENTES";
+
+        // Preparación del reporte para WhatsApp a la Delegación
+        const mensajeWA = `¡Hola Delegación UPCN INDEC! 👋\nRealicé una simulación de mi Promocion SINEP y quería hacerles una consulta.\n\n📊 *Mis Datos:* \n- Situación: Nivel ${this.results.data.nivel} - Grado ${this.results.data.gradoActual}\n- Agrupamiento: ${this.results.data.agrupamiento}\n- Tramo: ${this.results.data.tramoActual}\n- Créditos INAP: ${this.results.data.creditos} hs.\n\n📌 *Resultado del Simulador:* \n- Diagnóstico: ${diagnostico}\n- Grado Objetivo: ${this.results.nextGrado} (Tramo ${this.results.tramoNombre})\n- Vía de Promoción: ${this.results.via}`;
+        
+        waBtn.href = `https://wa.me/541138465040?text=${encodeURIComponent(mensajeWA)}`;
+        
+        const hero = document.getElementById('statusHero');
+
+        if (this.results.finalStatus) {
+            hero.className = "status-banner success";
+            hero.innerHTML = `
+                <i class="fas fa-check-circle fa-2x"></i> 
+                <div>
+                    <div style="font-size: 0.85rem; text-transform:uppercase; letter-spacing:1px;">Diagnóstico Favorable</div>
+                    <div>APTO PARA PROMOCIÓN A GRADO ${this.results.nextGrado}</div>
+                </div>`;
+        } else {
+            hero.className = "status-banner error";
+            hero.innerHTML = `
+                <i class="fas fa-exclamation-triangle fa-2x"></i> 
+                <div>
+                    <div style="font-size: 0.85rem; text-transform:uppercase; letter-spacing:1px;">Diagnóstico Desfavorable</div>
+                    <div>REQUISITOS PENDIENTES</div>
+                </div>`;
+        }
+
+        document.getElementById('metrics').innerHTML = `
+            <div class="metric-card">
+                <span class="m-label">Vía de Promoción</span>
+                <div class="m-value" style="font-size: 0.95rem; color: ${this.results.detalles.isEvalApto ? 'var(--text-main)' : 'var(--danger)'}">${this.results.via}</div>
+            </div>
+            <div class="metric-card">
+                <span class="m-label">Créditos Exigidos</span>
+                <div class="m-value" style="color: ${this.results.detalles.isCreditosApto ? 'var(--accent)' : 'var(--danger)'}">
+                    ${this.results.reqCrd} <span style="font-size:0.75rem; color:var(--text-muted)">hs.</span>
+                </div>
+            </div>
+            <div class="metric-card">
+                <span class="m-label">Meta Inmediata</span>
+                <div class="m-value">Grado ${this.results.nextGrado}</div>
+            </div>
+            <div class="metric-card">
+                <span class="m-label">Ingreso a Tramo</span>
+                <div class="m-value" style="font-size: 0.95rem; color: ${this.results.detalles.isTramoApto ? 'var(--accent)' : 'var(--danger)'}">
+                    ${this.results.detalles.tramoStatusText}
+                </div>
+            </div>
+        `;
+    }
+};
+
+// Inicializamos la verificación al cargar la página
+verificarDestacados();
+</script>
+</body>
+</html>

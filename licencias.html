@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Licencias APN - Gestión UPCN</title>
+    <style>
+        :root {
+            --upcn-blue: #004a99;
+            --upcn-dark: #003366;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --bg: #f4f7f9;
+        }
+
+        body { 
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; 
+            background: var(--bg); 
+            display: flex; 
+            justify-content: center; 
+            padding: 20px; 
+            margin: 0; 
+        }
+        
+        .main-card { 
+            background: white; 
+            width: 100%; 
+            max-width: 650px; 
+            border-radius: 15px; 
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1); 
+            border-top: 6px solid var(--upcn-blue);
+            overflow: hidden;
+        }
+        
+        .header { 
+            padding: 30px 20px; 
+            text-align: center; 
+            background-color: #fff;
+            border-bottom: 1px solid #eee; 
+        }
+
+        .header img { max-width: 220px; height: auto; margin-bottom: 15px; }
+        .header h1 { color: var(--upcn-blue); margin: 0; font-size: 1.6rem; font-weight: 800; text-transform: uppercase; }
+
+        .content { padding: 30px; }
+        .group { margin-bottom: 25px; }
+        label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 10px; color: #333; }
+        
+        select, input { 
+            width: 100%; padding: 12px; border: 2px solid #dfe6e9; 
+            border-radius: 8px; font-size: 1rem; box-sizing: border-box;
+            transition: border-color 0.3s;
+            cursor: pointer;
+        }
+        
+        select:focus, input:focus { border-color: var(--upcn-blue); outline: none; }
+        optgroup { font-weight: bold; color: var(--upcn-blue); }
+        option { color: #333; font-weight: normal; }
+        
+        .btn-calc { 
+            width: 100%; padding: 16px; background: var(--upcn-blue); 
+            color: white; border: none; border-radius: 8px; 
+            font-weight: bold; cursor: pointer; font-size: 1.1rem; 
+            transition: background 0.3s;
+        }
+        .btn-calc:hover { background: var(--upcn-dark); transform: translateY(-1px); }
+
+        #res-box { 
+            margin-top: 25px; padding: 25px; border-radius: 10px; 
+            display: none; border: 1px solid #d1d8e0; background: #fafbfc;
+            animation: fadeIn 0.4s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+        .badge { display: inline-block; padding: 6px 15px; border-radius: 20px; font-size: 0.75rem; font-weight: bold; margin-bottom: 15px; text-transform: uppercase; }
+        .badge-safe { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .badge-warn { background: #fff3cd; color: #856404; border: 1px solid #ffeeba; }
+        .badge-danger { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .norma-ref { font-size: 0.85rem; color: #636e72; margin-top: 15px; padding-top: 15px; border-top: 1px dashed #b2bec3; line-height: 1.4;}
+        
+        .btn-whatsapp {
+            display: flex; align-items: center; justify-content: center;
+            background-color: #25D366; color: white; padding: 14px 20px;
+            border-radius: 8px; text-decoration: none; font-weight: bold;
+            font-size: 1rem; margin-top: 25px; transition: background 0.3s, transform 0.2s;
+            box-shadow: 0 4px 6px rgba(37, 211, 102, 0.2);
+        }
+        .btn-whatsapp:hover { background-color: #128C7E; transform: translateY(-2px); box-shadow: 0 6px 10px rgba(37, 211, 102, 0.3); }
+        .btn-whatsapp svg { margin-right: 10px; width: 24px; height: 24px; fill: currentColor; }
+        
+        .contacto-upcn { font-size: 0.8rem; text-align: center; margin-top: 15px; color: #7f8c8d; font-weight: 500; }
+    </style>
+</head>
+<body>
+
+<div class="main-card">
+    <div class="header">
+        <img src="https://i.imgur.com/kHJCXjl.jpeg" alt="Logo UPCN">
+        <h1>Simulador de Licencias</h1>
+        <p style="margin:5px 0 0; font-size: 0.9rem; color: #7f8c8d;">Delegación General M° de Economía - INDEC</p>
+    </div>
+
+    <div class="content">
+        <div class="group">
+            <label for="tipo">Seleccionar tipo de Licencia / Franquicia</label>
+            <select id="tipo">
+                <optgroup label="Ordinarias y Salud">
+                    <option value="anual">Licencia Anual Ordinaria (Vacaciones)</option>
+                    <option value="corto_trat">Afecciones de corto tratamiento</option>
+                    <option value="maternidad">Maternidad</option>
+                </optgroup>
+                <optgroup label="Igualdad y Familia">
+                    <option value="nacimiento">Nacimiento (Persona no gestante)</option>
+                    <option value="violencia">Violencia de Género</option>
+                    <option value="grupo_fam">Atención Grupo Familiar</option>
+                    <option value="adaptacion">Franquicia por adaptación escolar</option>
+                    <option value="acto_escolar">Franquicia por acto o trámite escolar</option>
+                    <option value="matrimonio">Matrimonio del agente o hijos</option>
+                </optgroup>
+                <optgroup label="Educación y Otros">
+                    <option value="examen">Para Rendir Exámenes</option>
+                    <option value="capacitacion">Realizar estudios o investigaciones</option>
+                    <option value="razones_part">Razones Particulares (Sin goce)</option>
+                </optgroup>
+            </select>
+        </div>
+
+        <div id="ant-box" class="group">
+            <label for="antiguedad">Antigüedad (Años cumplidos en la APN)</label>
+            <input type="number" id="antiguedad" value="0" min="0" placeholder="Ej: 5">
+        </div>
+
+        <button class="btn-calc" id="btnCalcular">CALCULAR DERECHO</button>
+
+        <div id="res-box" aria-live="polite">
+            <div id="res-badge" class="badge"></div>
+            <h2 id="res-dias" style="margin: 5px 0; color: var(--upcn-blue);"></h2>
+            <p id="res-det" style="font-size: 1rem; margin: 10px 0; color: #2d3436; line-height: 1.5;"></p>
+            
+            <div class="norma-ref">
+                <strong>Base Legal:</strong> <span id="res-legal"></span><br>
+                <div style="margin-top:10px; color:#2d3436; padding: 8px 10px; border-left: 3px solid var(--upcn-blue); background-color: #f1f8ff;">
+                    <strong>Aclaración UPCN:</strong> <span id="res-upcn"></span>
+                </div>
+            </div>
+            
+            <a href="#" id="btnWS" class="btn-whatsapp" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24">
+                    <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.885-9.885 9.885m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"/>
+                </svg>
+                ¿Tenés dudas? Consultá con un delegado
+            </a>
+
+            <div class="contacto-upcn">
+                upcn@indec.gob.ar | upcnhi@mecon.gob.ar
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    /**
+     * BASE DE DATOS DE LICENCIAS APN (Decreto 3413/79 y CCTG 214/06)
+     */
+    const licenciasDB = {
+        anual: {
+            dias: (ant) => {
+                // Matemática APN corregida: Salta de escala al "superar" el límite
+                const calculo = ant <= 5 ? 20 : ant <= 10 ? 25 : ant <= 15 ? 30 : 35;
+                return calculo + " Días Hábiles";
+            },
+            det: "Licencia Anual Ordinaria con goce de haberes. Modalidad: Permanente y No permanente.",
+            leg: "Art. 9 (Decreto 3413/79)",
+            upcn: "Los tramos de días aumentan al superar los 5, 10 y 15 años cumplidos de antigüedad en la Administración.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        corto_trat: {
+            dias: "45 Días Anuales",
+            det: "Licencia por afecciones de corto tratamiento con goce íntegro de haberes.",
+            leg: "Art. 10 inc. a)",
+            upcn: "Presentismo (Tope): Tenés hasta 5 días permitidos para no perder el estímulo a la asistencia.",
+            badgeText: "⚠ Tope de Presentismo: 5 Días",
+            badgeClass: "badge-warn"
+        },
+        maternidad: {
+            dias: "100 Días de corrido",
+            det: "30 días anteriores al parto y 70 después. Se adicionan 10 días por nacimiento múltiple.",
+            leg: "Art. 10 inc. g)",
+            upcn: "Licencia con goce de haberes garantizada. Válida para Planta Permanente y No Permanente.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        nacimiento: {
+            dias: "15 Días de corrido",
+            det: "Por nacimiento, para persona no gestante. Los días comienzan a correr a partir del nacimiento.",
+            leg: "Art. 140 (CCTG 214/06)",
+            upcn: "Logro de la Comisión de Igualdad y Oportunidades de Trato (CIOT). Con goce de haberes.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        violencia: {
+            dias: "15 Días de corrido",
+            det: "Prorrogable por única vez por igual término. Requiere presentar denuncia policial o judicial correspondiente.",
+            leg: "Art. 147 bis (CCTG 214/06)",
+            upcn: "Derecho conquistado por la Comisión de Igualdad y Oportunidades de Trato. Mantiene el goce íntegro de haberes.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        grupo_fam: {
+            dias: "20 o 90 Días Anuales",
+            det: "Para atención de un familiar enfermo. 20 días con goce de haberes, extensibles hasta 90 días más sin goce.",
+            leg: "Art. 10 inc. j)",
+            upcn: "Presentismo (Tope): 4 días permitidos para no perder el estímulo a la asistencia.",
+            badgeText: "⚠ Tope de Presentismo: 4 Días",
+            badgeClass: "badge-warn"
+        },
+        adaptacion: {
+            dias: "3 Horas diarias (10 días hábiles)",
+            det: "Para adaptación escolar de hijos en jardín maternal, preescolar o primer grado. Extensible 10 días más por discapacidad.",
+            leg: "Art. 142 ter (CCTG 214/06)",
+            upcn: "Franquicia garantizada con goce de haberes.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        acto_escolar: {
+            dias: "12 Horas Anuales",
+            det: "Franquicia por acto o trámite escolar de menor a cargo (desde jardín maternal hasta secundaria inclusive).",
+            leg: "Art. 142 quater (CCTG 214/06)",
+            upcn: "Franquicia garantizada con goce de haberes.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        examen: {
+            dias: "28 o 12 Días Laborables",
+            det: "28 días anuales (en plazos máximos de 6 días) para Terciario/Universitario. 12 días (plazos de 3 días) para nivel Secundario.",
+            leg: "Art. 13 inc. a)",
+            upcn: "Presentismo (Tope por examen): Universitario (4 Días), Terciario (3 Días), Posgrado o Secundario (2 Días).",
+            badgeText: "⚠ Revisar tope de Presentismo",
+            badgeClass: "badge-warn"
+        },
+        capacitacion: {
+            dias: "Hasta 2 Años",
+            det: "Para realizar estudios, investigaciones o trabajos científicos. Requiere 1 año de antigüedad en la APN.",
+            leg: "Art. 13 inc. b)",
+            upcn: "Exclusivo para agentes de Planta Permanente. Conserva el goce de haberes pero exige permanencia obligatoria posterior.",
+            badgeText: "✓ Permanente Exclusivo",
+            badgeClass: "badge-safe"
+        },
+        matrimonio: {
+            dias: "10 o 2 Días Laborables",
+            det: "A partir del Civil o Religioso (a opción del agente). 10 días por matrimonio propio y 2 días por matrimonio de un hijo/a.",
+            leg: "Art. 13 inc. d)",
+            upcn: "Licencia con goce íntegro de haberes.",
+            badgeText: "✓ Con goce de haberes",
+            badgeClass: "badge-safe"
+        },
+        razones_part: {
+            dias: "Hasta 6 Meses",
+            det: "Licencia Extraordinaria sin goce de haberes. Se otorga en forma continua o fraccionada, una vez cada 10 años.",
+            leg: "Art. 14 inc. b) (Decreto 3413/79)",
+            upcn: "Al ser sin goce, interrumpe el cobro mensual regular. Exclusivo para personal de Planta Permanente.",
+            badgeText: "✗ Sin goce de haberes",
+            badgeClass: "badge-danger"
+        }
+    };
+
+    /**
+     * INICIALIZACIÓN DE EVENTOS (Separation of Concerns)
+     */
+    document.addEventListener('DOMContentLoaded', () => {
+        toggleAnt(); 
+        
+        // Asignación de Listeners limpios
+        document.getElementById('tipo').addEventListener('change', handleChangeTipo);
+        document.getElementById('antiguedad').addEventListener('input', validarInput);
+        document.getElementById('btnCalcular').addEventListener('click', calcular);
+    });
+
+    /**
+     * MANEJO DE LA INTERFAZ Y SEGURIDAD DE INPUTS
+     */
+    function validarInput(e) {
+        // Evitar números negativos o comportamientos extraños
+        if (e.target.value < 0) e.target.value = 0;
+    }
+
+    function toggleAnt() {
+        const tipoSelect = document.getElementById('tipo').value;
+        document.getElementById('ant-box').style.display = (tipoSelect === 'anual') ? 'block' : 'none';
+    }
+
+    function handleChangeTipo() {
+        toggleAnt();
+        // Ocultar resultados para evitar que queden datos cruzados en pantalla
+        document.getElementById('res-box').style.display = 'none';
+    }
+
+    /**
+     * MOTOR DE RESULTADOS Y ARMADO DE WHATSAPP DINÁMICO
+     */
+    function calcular() {
+        const tipoSelect = document.getElementById('tipo');
+        const tipoId = tipoSelect.value;
+        const nombreLicencia = tipoSelect.options[tipoSelect.selectedIndex].text;
+        
+        const inputAnt = document.getElementById('antiguedad');
+        let ant = parseInt(inputAnt.value);
+        
+        // Blindaje extra: si borraron el número, asume 0.
+        if (isNaN(ant) || ant < 0) {
+            ant = 0;
+            inputAnt.value = 0;
+        }
+
+        const box = document.getElementById('res-box');
+        const data = licenciasDB[tipoId];
+        
+        if (!data) return; 
+
+        // Evaluador dinámico (por si la licencia requiere fórmulas matemáticas o es un string fijo)
+        const resultadoDias = typeof data.dias === 'function' ? data.dias(ant) : data.dias;
+
+        // Inyección de datos en la tarjeta
+        document.getElementById('res-dias').innerText = resultadoDias;
+        document.getElementById('res-det').innerText = data.det;
+        document.getElementById('res-legal').innerText = data.leg;
+        document.getElementById('res-upcn').innerText = data.upcn;
+        
+        const badge = document.getElementById('res-badge');
+        badge.innerText = data.badgeText;
+        badge.className = "badge " + data.badgeClass;
+
+        // --- MAGIA: Generador de WhatsApp Dinámico ---
+        let mensajeWsp = `¡Hola Delegación UPCN INDEC! 👋\n\nRealicé una simulación de licencia y tengo una consulta.\n\n📊 *Tipo:* ${nombreLicencia}\n`;
+        
+        if (tipoId === 'anual') {
+            mensajeWsp += `📅 *Mi Antigüedad:* ${ant} años\n`;
+        }
+        
+        mensajeWsp += `✅ *Resultado:* ${resultadoDias}\n\nMi duda es: `;
+
+        const btnWS = document.getElementById('btnWS');
+        btnWS.href = `https://wa.me/5491138465040?text=${encodeURIComponent(mensajeWsp)}`;
+
+        // Mostrar la tarjeta con animación
+        box.style.display = "block";
+    }
+</script>
+
+</body>
+</html>

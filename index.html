@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal SINEP - UPCN Economía - INDEC</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        :root {
+            --primary-dark: #001a33;
+            --primary-blue: #003366;
+            --accent-blue: #007bff;
+            --upcn-yellow: #ffcc00;
+            --bg-light: #f1f5f9;
+            --success-green: #28a745;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-light);
+            color: var(--primary-dark);
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.9) !important;
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid rgba(0,0,0,0.05);
+            padding: 10px 0;
+            z-index: 1000;
+        }
+
+        /* Hero */
+        .hero-container {
+            position: relative;
+            height: 70vh;
+            min-height: 450px;
+            overflow: hidden;
+            border-bottom: 5px solid var(--primary-blue);
+        }
+
+        .carousel-item img { 
+            width: 100%; height: 70vh; object-fit: cover; 
+            filter: brightness(0.40); 
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 45%; left: 50%; transform: translate(-50%, -50%);
+            z-index: 10; color: white; text-align: center; width: 90%;
+        }
+
+        .logo-main {
+            width: 110px; border-radius: 50%; background: white; 
+            padding: 8px; margin-bottom: 15px; border: 3px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        /* Botones de Acceso */
+        .access-section {
+            margin-top: -50px;
+            position: relative;
+            z-index: 100;
+            padding-bottom: 20px;
+        }
+
+        .btn-portal {
+            width: 280px; 
+            padding: 16px; 
+            border-radius: 50px; 
+            font-weight: 800; 
+            text-decoration: none;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2); 
+            text-transform: uppercase; 
+            display: inline-flex; 
+            align-items: center; 
+            justify-content: center; 
+            gap: 12px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+        }
+
+        .btn-permanente {
+            background: var(--primary-blue);
+            color: white !important;
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-no-permanente {
+            background: white;
+            color: var(--success-green) !important;
+            border: 2px solid var(--success-green);
+        }
+
+        .btn-portal:hover {
+            transform: translateY(-5px);
+            filter: brightness(1.1);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Novedades */
+        .glass-bg-container {
+            background: rgba(255, 255, 255, 0.6); backdrop-filter: blur(10px);
+            border-radius: 30px; padding: 40px 20px; border: 1px solid white;
+        }
+
+        .img-card { background: white; border-radius: 15px; overflow: hidden; box-shadow: 0 5px 15px rgba(0,0,0,0.1); transition: 0.3s; }
+        .img-card:hover { transform: translateY(-5px); }
+        .img-wrapper { height: 180px; }
+        .img-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        /* Afiliación */
+        .afiliacion-banner {
+            background: #fff;
+            padding: 50px 0;
+            text-align: center;
+            border-top: 1px solid #eee;
+        }
+
+        .btn-afiliate-lg {
+            background: var(--upcn-yellow); color: #000; font-weight: 800; padding: 15px 40px;
+            border-radius: 50px; text-decoration: none; font-size: 1.2rem; display: inline-block;
+            transition: 0.3s; border: none;
+        }
+        .btn-afiliate-lg:hover { transform: scale(1.05); background: #e6b800; }
+
+        /* Footer y Redes */
+        .fixed-footer {
+            background: linear-gradient(135deg, #001a33 0%, #003366 100%);
+            color: white; padding: 50px 0; text-align: center;
+        }
+
+        .social-icons {
+            display: flex; justify-content: center; gap: 20px; margin-bottom: 25px;
+        }
+
+        .social-icons a {
+            width: 50px; height: 50px; background: rgba(255, 255, 255, 0.1);
+            display: flex; align-items: center; justify-content: center;
+            border-radius: 50%; color: white; text-decoration: none; font-size: 1.5rem;
+            transition: all 0.4s ease; border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .social-icons a:hover { background: white; transform: translateY(-10px) rotate(360deg); }
+        .social-icons a.instagram:hover { color: #E1306C; }
+        .social-icons a.facebook:hover { color: #4267B2; }
+        .social-icons a.whatsapp:hover { color: #25D366; }
+        .social-icons a.youtube:hover { color: #FF0000; }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><img src="https://upcn-economia-indec.netlify.app/imagenes/descarga.png" style="height: 40px; border-radius: 50%;"></a>
+            <div class="ms-auto d-flex gap-2">
+                <a href="https://www.upcndigital.org/files/pdf/afiliacion/SOLICITUD_DE_AFILIACION.pdf" target="_blank" class="btn btn-warning btn-sm rounded-pill px-3 fw-bold">AFILIATE AQUÍ</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-container">
+        <div id="heroCarousel" class="carousel slide carousel-fade h-100" data-bs-ride="carousel">
+            <div class="carousel-inner h-100">
+                <div class="carousel-item active h-100"><img src="https://upcn-economia-indec.netlify.app/imagenes/imagen%20(1).png"></div>
+                <div class="carousel-item h-100"><img src="https://upcn-economia-indec.netlify.app/imagenes/489237175_1235511465242018_3521686145737201348_n.jpg"></div>
+            </div>
+        </div>
+        <div class="hero-overlay">
+            <img src="https://upcn-economia-indec.netlify.app/imagenes/WhatsApp%20Image%202025-12-03%20at%2014.38.47%20(1).jpeg" class="logo-main">
+            <h1 class="fw-bold display-4">UPCN ECONOMÍA - INDEC</h1>
+            <p class="text-uppercase ls-2">Unión del Personal Civil de la Nación</p>
+        </div>
+    </div>
+
+    <div class="access-section">
+        <div class="container">
+            <div class="row justify-content-center g-3">
+                <div class="col-auto">
+                    <a href="sinep.html" class="btn-portal btn-permanente">
+                        <i class="fas fa-user-tie"></i> Planta Permanente
+                    </a>
+                </div>
+                <div class="col-auto">
+                    <a href="ley-marco.html" class="btn-portal btn-no-permanente">
+                        <i class="fas fa-file-contract"></i> Planta No Permanente
+                    </a>
+                </div>
+            <div class="col-auto">
+                    <a href="recategorizacion.html" class="btn-portal btn-recategorizacion">
+                        <i class="fas fa-user-tie"></i> recategorizacion
+                    </a>
+            
+             </div>
+            <div class="col-auto">
+                    <a href="promocion.html" class="btn-portal btn-promocion">
+                        <i class="fas fa-user-tie"></i> PROMOCION
+                    </a>
+            </div>
+            <div class="col-auto">
+                    <a href="LICENCIAS.html" class="btn-portal btn-LICENCIAS">
+                        <i class="fas fa-user-tie"></i> LICENCIAS
+                    </a>
+        
+    </div>
+
+    <section class="gallery-section container mt-4">
+        <div class="glass-bg-container text-center">
+            <h2 class="mb-5 fw-bold" style="color: var(--primary-blue);">INFORMACIÓN PARA EL PERSONAL</h2>
+            <div class="row g-4 justify-content-center">
+                
+                <div class="col-md-4">
+                    <div class="img-card">
+                        <div class="img-wrapper"><img src="https://upcn-economia-indec.netlify.app/imagenes/imagen%20(2).png"></div>
+                        <div class="p-2 bg-light"><p class="m-0 fw-bold small">BENEFICIOS AFILIADOS</p></div>
+                    </div>
+                    <a href="https://www.upcndigital.org/tpngcba/beneficios/menu" target="_blank" class="btn btn-outline-primary rounded-pill mt-3 w-75">VER MÁS</a>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="img-card">
+                        <div class="img-wrapper"><img src="https://upcn-economia-indec.netlify.app/imagenes/imagen%20(1).png"></div>
+                        <div class="p-2 bg-light"><p class="m-0 fw-bold small">NOSOTROS</p></div>
+                    </div>
+                    <a href="https://www.youtube.com/@upcn-delegacioneconomia-in1461/videos" target="_blank" class="btn btn-outline-primary rounded-pill mt-3 w-75">VER MÁS</a>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="img-card" style="border: 2px solid var(--accent-blue);">
+                        <div class="img-wrapper"><img src="https://upcn-economia-indec.netlify.app/imagenes/imagen.png"></div>
+                        <div class="p-2 bg-light"><p class="m-0 fw-bold small">ESCALAS SALARIALES</p></div>
+                    </div>
+                    <a href="https://upcndigital.org/~legislacion/Escalas%20Salariales.htm" target="_blank" class="btn btn-primary rounded-pill mt-3 w-75">CONSULTAR</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="afiliacion-banner">
+        <h3 class="fw-bold">¿Aún no sos parte?</h3>
+        <p>Sumate a la mayoría y aprovechá todos los beneficios.</p>
+        <a href="https://www.upcndigital.org/files/pdf/afiliacion/SOLICITUD_DE_AFILIACION.pdf" target="_blank" class="btn-afiliate-lg mt-2">
+            <i class="fas fa-user-plus me-2"></i> AFILIATE AQUÍ
+        </a>
+    </section>
+
+    <footer class="fixed-footer">
+        <div class="container">
+            <div class="social-icons">
+                <a href="https://www.instagram.com/upcneconomiaindec/" class="instagram" title="Instagram" target="_blank"><i class="fab fa-instagram"></i></a>
+                <a href="https://www.facebook.com/delegacion.economia.indec" class="facebook" title="Facebook" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://wa.me/5491138465040?text=Hola!%20Quisiera%20hacer%20una%20consulta" class="whatsapp" title="WhatsApp" target="_blank"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.youtube.com/@upcn-delegacioneconomia-in1461/videos" class="youtube" title="YouTube" target="_blank"><i class="fab fa-youtube"></i></a>
+            </div>
+            <p class="footer-text">&copy; 2026 UPCN ECONOMÍA - INDEC  Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.1/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
